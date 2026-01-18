@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Development Knowledge Base</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="min-h-screen">
+    <header>
+        <nav class="shadow-lg fixed top-0 left-0 right-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-white text-xl font-bold">Dev Knowledge Base</h1>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a href="#introduction" class="text-white hover:bg-blue-500 hover:bg-opacity-75 px-3 py-2 rounded-md text-sm font-medium transition duration-300">Introduction</a>
+                            <a href="#python-basics" class="text-white hover:bg-blue-500 hover:bg-opacity-75 px-3 py-2 rounded-md text-sm font-medium transition duration-300">Python Basics</a>
+                            <a href="#web-development" class="text-white hover:bg-blue-500 hover:bg-opacity-75 px-3 py-2 rounded-md text-sm font-medium transition duration-300">Web Development</a>
+                            <a href="#best-practices" class="text-white hover:bg-blue-500 hover:bg-opacity-75 px-3 py-2 rounded-md text-sm font-medium transition duration-300">Best Practices</a>
+                            <a href="#resources" class="text-white hover:bg-blue-500 hover:bg-opacity-75 px-3 py-2 rounded-md text-sm font-medium transition duration-300">Resources</a>
+                        </div>
+                    </div>
+                    <!-- Mobile menu button -->
+                    <div class="md:hidden">
+                        <button onclick="toggleMobileMenu()" class="text-white hover:bg-blue-500 hover:bg-opacity-75 p-2 rounded-md">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <!-- Mobile menu -->
+                <div id="mobile-menu" class="hidden md:hidden pb-4">
+                    <div class="px-2 pt-2 pb-3 space-y-1 bg-blue-700 bg-opacity-90 rounded-md mt-2">
+                        <a href="#introduction" class="text-white hover:bg-blue-500 block px-3 py-2 rounded-md text-base font-medium">Introduction</a>
+                        <a href="#python-basics" class="text-white hover:bg-blue-500 block px-3 py-2 rounded-md text-base font-medium">Python Basics</a>
+                        <a href="#web-development" class="text-white hover:bg-blue-500 block px-3 py-2 rounded-md text-base font-medium">Web Development</a>
+                        <a href="#best-practices" class="text-white hover:bg-blue-500 block px-3 py-2 rounded-md text-base font-medium">Best Practices</a>
+                        <a href="#resources" class="text-white hover:bg-blue-500 block px-3 py-2 rounded-md text-base font-medium">Resources</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+    </header>
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <section id="introduction" class="bg-white bg-opacity-95 backdrop-blur-sm rounded-2xl shadow-xl p-6 mb-6 transform hover:scale-105 transition duration-300 border border-white border-opacity-20">
+            <h2 class="text-2xl font-bold text-gray-800 mb-3 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Introduction to Software Development</h2>
+            <p class="text-gray-700 text-base leading-relaxed mb-4">Software development is the process of creating, designing, deploying, and supporting software. It involves various methodologies, tools, and practices to build reliable and efficient applications.</p>
+            <div class="comment-section">
+                <button class="comment-btn" onclick="toggleCommentForm('intro')">Add Comment</button>
+                <div id="intro-comments" class="comments-container">
+                    <div class="comment-form" id="intro-form">
+                        <h3>Leave a Comment</h3>
+                        <form onsubmit="addComment('intro', event)">
+                            <div class="form-group">
+                                <label for="intro-name">Name:</label>
+                                <input type="text" id="intro-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="intro-comment">Comment:</label>
+                                <textarea id="intro-comment" rows="3" required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">Submit Comment</button>
+                            <button type="button" class="cancel-btn" onclick="toggleCommentForm('intro')">Cancel</button>
+                        </form>
+                    </div>
+                    <div id="intro-comment-list" class="comment-list"></div>
+                </div>
+            </div>
+        </section>
+       
+        <section id="resources" class="bg-white bg-opacity-95 backdrop-blur-sm rounded-2xl shadow-xl p-8 mb-8 transform hover:scale-105 transition duration-300 border border-white border-opacity-20">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4 bg-gradient-to-r from-teal-600 to-green-600 bg-clip-text text-transparent">Additional Resources</h2>
+            
+            
+            <!-- API Data Section -->
+            <div class="api-section border-t border-gray-200 pt-6">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">API Data Explorer</h3>
+                <div class="mb-4">
+                    <label for="api-url" class="block text-sm font-medium text-gray-700 mb-2">Custom API URL (optional):</label>
+                    <input type="url" id="api-url" placeholder="https://api.example.com/data" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    <p class="text-xs text-gray-500 mt-1">Leave empty to use default API endpoint</p>
+                </div>
+                <div class="flex flex-wrap gap-3 mb-4">
+                    <button id="fetch-api-btn" class="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-purple-700 hover:to-blue-700 transform hover:scale-105 transition duration-300 shadow-lg">
+                        Fetch API Data
+                    </button>
+                    <button id="demo-btn" class="bg-gradient-to-r from-green-600 to-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-green-700 hover:to-blue-700 transform hover:scale-105 transition duration-300 shadow-lg">
+                        Show Demo Data
+                    </button>
+                </div>
+                <div id="api-loading" class="hidden mt-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-purple-600"></div>
+                        <span class="text-gray-600">Loading data...</span>
+                    </div>
+                </div>
+                <div id="api-data" class="mt-6 hidden">
+                    <h4 class="text-xl font-semibold text-gray-800 mb-4">API Response Data</h4>
+                    <div id="api-content" class="bg-gray-50 p-4 rounded-lg border"></div>
+                </div>
+                <div id="api-error" class="hidden mt-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+                    <strong>Error:</strong> <span id="error-message"></span>
+                </div>
+            </div>
+            <div class="comment-section">
+                <button class="comment-btn" onclick="toggleCommentForm('resources')">Add Comment</button>
+                <div id="resources-comments" class="comments-container">
+                    <div class="comment-form" id="resources-form">
+                        <h3>Leave a Comment</h3>
+                        <form onsubmit="addComment('resources', event)">
+                            <div class="form-group">
+                                <label for="resources-name">Name:</label>
+                                <input type="text" id="resources-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="resources-comment">Comment:</label>
+                                <textarea id="resources-comment" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">Submit Comment</button>
+                            <button type="button" class="cancel-btn" onclick="toggleCommentForm('resources')">Cancel</button>
+                        </form>
+                    </div>
+                    <div id="resources-comment-list" class="comment-list"></div>
+                </div>
+            </div>
+        <p class="text-gray-700 text-lg leading-relaxed mb-6">Explore these resources to deepen your knowledge:</p>
+            <ul class="space-y-3 mb-8">
+                <li class="flex items-start"><span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">•</span><a href="https://www.python.org/" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold transition duration-300">Python Official Website</a></li>
+                <li class="flex items-start"><span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">•</span><a href="https://flask.palletsprojects.com/" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold transition duration-300">Flask Documentation</a></li>
+                <li class="flex items-start"><span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">•</span><a href="https://developer.mozilla.org/" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold transition duration-300">MDN Web Docs</a></li>
+                <li class="flex items-start"><span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">•</span><a href="https://git-scm.com/" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold transition duration-300">Git Documentation</a></li>
+            </ul>
+        </section>
+    </main>
+    <footer class="bg-gradient-to-r from-gray-800 to-gray-900 text-white text-center py-8 mt-12">
+        <p class="text-lg">&copy; 2026 Development Knowledge Base. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function toggleCommentForm(sectionId) {
+            const commentsContainer = document.getElementById(sectionId + '-comments');
+            const form = document.getElementById(sectionId + '-form');
+            
+            if (form.style.display === 'none' || form.style.display === '') {
+                form.style.display = 'block';
+            } else {
+                form.style.display = 'none';
+            }
+        }
+
+        function addComment(sectionId, event) {
+            event.preventDefault();
+            
+            const nameInput = document.getElementById(sectionId + '-name');
+            const commentInput = document.getElementById(sectionId + '-comment');
+            const commentList = document.getElementById(sectionId + '-comment-list');
+            
+            const name = nameInput.value.trim();
+            const comment = commentInput.value.trim();
+            
+            if (name && comment) {
+                const commentDiv = document.createElement('div');
+                commentDiv.className = 'comment-item';
+                commentDiv.innerHTML = `
+                    <div class="comment-header">
+                        <strong>${name}</strong>
+                        <span class="comment-date">${new Date().toLocaleString()}</span>
+                    </div>
+                    <div class="comment-content">${comment}</div>
+                `;
+                
+                commentList.appendChild(commentDiv);
+                
+                // Clear form
+                nameInput.value = '';
+                commentInput.value = '';
+                
+                // Hide form
+                toggleCommentForm(sectionId);
+                
+                // Show success message (optional)
+                alert('Comment added successfully!');
+            }
+        }
+
+        // API Fetching Functionality
+        async function fetchAPIData() {
+            const customUrl = document.getElementById('api-url').value.trim();
+            let apiUrl = '/api/items'; // Use local Flask proxy endpoint
+            if (customUrl) {
+                apiUrl += `?url=${encodeURIComponent(customUrl)}`;
+            }
+            const loadingDiv = document.getElementById('api-loading');
+            const dataDiv = document.getElementById('api-data');
+            const errorDiv = document.getElementById('api-error');
+            const contentDiv = document.getElementById('api-content');
+            const errorMessage = document.getElementById('error-message');
+            
+            // Show loading, hide others
+            loadingDiv.classList.remove('hidden');
+            dataDiv.classList.add('hidden');
+            errorDiv.classList.add('hidden');
+            
+            try {
+                console.log('Fetching data from local proxy:', apiUrl);
+                
+                const response = await fetch(apiUrl);
+                
+                console.log('Response status:', response.status);
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('Received data:', data);
+                
+                // Hide loading, show data
+                loadingDiv.classList.add('hidden');
+                dataDiv.classList.remove('hidden');
+                
+                // Format and display the data
+                displayFormattedData(data, contentDiv);
+                
+            } catch (error) {
+                console.error('API Error details:', error);
+                
+                // Hide loading, show error
+                loadingDiv.classList.add('hidden');
+                errorDiv.classList.remove('hidden');
+                errorMessage.textContent = error.message;
+            }
+        }
+
+        function displayFormattedData(data, container) {
+            container.innerHTML = '';
+            
+            if (Array.isArray(data) && data.length > 0 && data[0].hasOwnProperty('name') && data[0].hasOwnProperty('price')) {
+                // Handle product/items data
+                const productsGrid = document.createElement('div');
+                productsGrid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4';
+                
+                data.forEach((item) => {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'bg-white p-6 rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition duration-300';
+                    
+                    const productName = document.createElement('h5');
+                    productName.className = 'font-bold text-xl text-gray-800 mb-2';
+                    productName.textContent = item.name;
+                    
+                    const productDetails = document.createElement('div');
+                    productDetails.className = 'space-y-2';
+                    
+                    // Price
+                    const priceDiv = document.createElement('div');
+                    priceDiv.className = 'flex items-center';
+                    priceDiv.innerHTML = `
+                        <span class="font-semibold text-green-600 text-lg">$${item.price}</span>
+                    `;
+                    
+                    // Stock status
+                    const stockDiv = document.createElement('div');
+                    stockDiv.className = 'flex items-center';
+                    const stockStatus = item.in_stock ? 
+                        '<span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm font-medium">In Stock</span>' : 
+                        '<span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-sm font-medium">Out of Stock</span>';
+                    stockDiv.innerHTML = stockStatus;
+                    
+                    // ID and Category
+                    const metaDiv = document.createElement('div');
+                    metaDiv.className = 'text-sm text-gray-500 space-y-1';
+                    metaDiv.innerHTML = `
+                        <div>ID: ${item.id}</div>
+                        <div>Category: ${item.category_id}</div>
+                        <div>Supplier: ${item.supplier_id}</div>
+                    `;
+                    
+                    productDetails.appendChild(priceDiv);
+                    productDetails.appendChild(stockDiv);
+                    productDetails.appendChild(metaDiv);
+                    
+                    productCard.appendChild(productName);
+                    productCard.appendChild(productDetails);
+                    productsGrid.appendChild(productCard);
+                });
+                
+                container.appendChild(productsGrid);
+                
+                // Add summary
+                const summaryDiv = document.createElement('div');
+                summaryDiv.className = 'mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200';
+                const totalItems = data.length;
+                const inStockItems = data.filter(item => item.in_stock).length;
+                const totalValue = data.reduce((sum, item) => sum + item.price, 0).toFixed(2);
+                
+                summaryDiv.innerHTML = `
+                    <h4 class="font-semibold text-blue-800 mb-2">Summary</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div><strong>Total Items:</strong> ${totalItems}</div>
+                        <div><strong>In Stock:</strong> ${inStockItems}</div>
+                        <div><strong>Total Value:</strong> $${totalValue}</div>
+                    </div>
+                `;
+                container.appendChild(summaryDiv);
+                
+            } else if (Array.isArray(data)) {
+                // Generic array handling
+                const itemsList = document.createElement('div');
+                itemsList.className = 'space-y-4';
+                
+                data.forEach((item, index) => {
+                    const itemCard = document.createElement('div');
+                    itemCard.className = 'bg-white p-4 rounded-lg shadow-md border-l-4 border-blue-500';
+                    
+                    const itemTitle = document.createElement('h5');
+                    itemTitle.className = 'font-semibold text-lg text-gray-800 mb-2';
+                    itemTitle.textContent = `Item ${index + 1}`;
+                    
+                    const itemContent = document.createElement('div');
+                    itemContent.className = 'text-gray-700';
+                    
+                    if (typeof item === 'object' && item !== null) {
+                        Object.entries(item).forEach(([key, value]) => {
+                            const propDiv = document.createElement('div');
+                            propDiv.className = 'mb-1';
+                            propDiv.innerHTML = `<strong class="text-blue-600">${key}:</strong> ${formatValue(value)}`;
+                            itemContent.appendChild(propDiv);
+                        });
+                    } else {
+                        itemContent.textContent = formatValue(item);
+                    }
+                    
+                    itemCard.appendChild(itemTitle);
+                    itemCard.appendChild(itemContent);
+                    itemsList.appendChild(itemCard);
+                });
+                
+                container.appendChild(itemsList);
+                
+            } else if (typeof data === 'object' && data !== null) {
+                // Object handling
+                const dataCard = document.createElement('div');
+                dataCard.className = 'bg-white p-6 rounded-lg shadow-md';
+                
+                Object.entries(data).forEach(([key, value]) => {
+                    const propDiv = document.createElement('div');
+                    propDiv.className = 'mb-3 pb-2 border-b border-gray-200 last:border-b-0';
+                    propDiv.innerHTML = `
+                        <strong class="text-blue-600 text-lg">${key}:</strong>
+                        <div class="mt-1 text-gray-700">${formatValue(value)}</div>
+                    `;
+                    dataCard.appendChild(propDiv);
+                });
+                
+                container.appendChild(dataCard);
+                
+            } else {
+                // Primitive data
+                const dataDiv = document.createElement('div');
+                dataDiv.className = 'bg-white p-4 rounded-lg shadow-md';
+                dataDiv.innerHTML = `<pre class="text-gray-800 whitespace-pre-wrap">${JSON.stringify(data, null, 2)}</pre>`;
+                container.appendChild(dataDiv);
+            }
+        }
+
+        // Demo data for when API is not accessible
+        function showDemoData() {
+            const demoData = [
+                {"id":1,"name":"Updated Acoustic Guitar","category_id":1,"supplier_id":1,"price":149.99,"in_stock":true},
+                {"id":2,"name":"Electric Piano","category_id":1,"supplier_id":1,"price":499.0,"in_stock":false},
+                {"id":3,"name":"Mountain Bike","category_id":4,"supplier_id":2,"price":899.5,"in_stock":true},
+                {"id":4,"name":"Yoga Mat","category_id":2,"supplier_id":2,"price":24.99,"in_stock":true},
+                {"id":5,"name":"LED Monitor","category_id":3,"supplier_id":3,"price":179.0,"in_stock":true},
+                {"id":6,"name":"Trail Helmet","category_id":4,"supplier_id":2,"price":89.0,"in_stock":true},
+                {"id":7,"name":"Demo","category_id":1,"supplier_id":1,"price":9.99,"in_stock":true},
+                {"id":8,"name":"Demo2","category_id":1,"supplier_id":1,"price":9.99,"in_stock":true}
+            ];
+            
+            const loadingDiv = document.getElementById('api-loading');
+            const dataDiv = document.getElementById('api-data');
+            const errorDiv = document.getElementById('api-error');
+            const contentDiv = document.getElementById('api-content');
+            
+            // Show loading briefly, then show data
+            loadingDiv.classList.remove('hidden');
+            dataDiv.classList.add('hidden');
+            errorDiv.classList.add('hidden');
+            
+            setTimeout(() => {
+                loadingDiv.classList.add('hidden');
+                dataDiv.classList.remove('hidden');
+                
+                // Add a note that this is demo data
+                const demoNote = document.createElement('div');
+                demoNote.className = 'mb-4 p-3 bg-yellow-100 border border-yellow-400 text-yellow-800 rounded-lg';
+                demoNote.innerHTML = '<strong>Note:</strong> This is demo data showing how the API response would be formatted. The actual API may have CORS restrictions.';
+                contentDiv.appendChild(demoNote);
+                
+                // Format and display the demo data
+                displayFormattedData(demoData, contentDiv);
+            }, 1000); // Simulate loading delay
+        }
+
+        function formatValue(value) {
+            if (value === null) return '<span class="text-gray-500 italic">null</span>';
+            if (value === undefined) return '<span class="text-gray-500 italic">undefined</span>';
+            if (typeof value === 'boolean') return `<span class="font-mono ${value ? 'text-green-600' : 'text-red-600'}">${value}</span>`;
+            if (typeof value === 'number') return `<span class="font-mono text-purple-600">${value}</span>`;
+            if (typeof value === 'string') return `<span class="text-gray-800">"${value}"</span>`;
+            if (Array.isArray(value)) return `<span class="text-blue-600">Array with ${value.length} items</span>`;
+            if (typeof value === 'object') return `<span class="text-indigo-600">Object with ${Object.keys(value).length} properties</span>`;
+            return String(value);
+        }
+
+        // Add event listeners to the buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const apiButton = document.getElementById('fetch-api-btn');
+            const demoButton = document.getElementById('demo-btn');
+            
+            if (apiButton) {
+                apiButton.addEventListener('click', fetchAPIData);
+            }
+            
+            if (demoButton) {
+                demoButton.addEventListener('click', showDemoData);
+            }
+        });
+    </script>
+</body>
+</html>
